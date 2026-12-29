@@ -7,7 +7,7 @@ import {
   CardFooter,
 } from "@workspace/ui/components/card"
 import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+import { Button, buttonVariants } from "@workspace/ui/components/button"
 import Link from "next/link"
 import { FaGithub, FaGlobe } from "react-icons/fa6"
 import { PageTransition } from "@/components/PageTransition"
@@ -15,7 +15,7 @@ import { PageTransition } from "@/components/PageTransition"
 export default function PortfolioPage() {
   return (
     <div className="flex w-full max-w-4xl flex-1 flex-col">
-      <Card className="min-h-[600px] w-full">
+      <Card className="min-h-[600px] w-full max-sm:[--card-spacing:--spacing(3)]">
         <PageTransition className="flex flex-col flex-1">
         <CardHeader>
           <CardTitle>Portfolio</CardTitle>
@@ -23,7 +23,7 @@ export default function PortfolioPage() {
             A comprehensive collection of my active projects, technical demos, and past work.
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-8">
+        <CardContent className="flex flex-col gap-8 max-sm:[&_[data-slot=card]]:[--card-spacing:--spacing(4)] max-sm:[&_[data-slot=card-header]>div]:flex-wrap max-sm:[&_[data-slot=card-header]>div]:gap-y-1">
           {/* Navigation */}
           <div className="flex flex-wrap gap-2 mt-2">
             <Button variant="secondary" size="sm" render={<Link href="#active" />}>
@@ -44,6 +44,36 @@ export default function PortfolioPage() {
           <div id="active" className="flex flex-col gap-4 scroll-mt-24">
             <h3 className="text-lg font-semibold tracking-tight border-b pb-2">Active Projects</h3>
             <div className="grid gap-4 md:grid-cols-2">
+
+              <div className="transition-transform hover:scale-[1.02]">
+                <Card className="h-full flex flex-col justify-between border border-border/50 hover:border-primary/50 transition-colors bg-card hover:bg-accent/10">
+                  <div>
+                    <CardHeader className="pb-3">
+                      <div className="flex justify-between items-start gap-4">
+                        <CardTitle className="text-base">Household Planner</CardTitle>
+                        <Badge variant="outline" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20">TypeScript</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">
+                        A self-hosted app for households to plan dinners, share grocery lists, track pantry items and spending, and scan receipts locally. Its built-in MCP server lets AI assistants plan meals and update grocery lists with permission.
+                      </p>
+                    </CardContent>
+                  </div>
+                  <CardFooter className="gap-2">
+                    <a
+                      className={buttonVariants({ variant: "outline", size: "sm", className: "gap-1.5" })}
+                      href="https://github.com/RustedAperture/household-planner"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FaGithub aria-hidden="true" />
+                      GitHub
+                    </a>
+                    <Badge variant="outline">AGPL-3.0</Badge>
+                  </CardFooter>
+                </Card>
+              </div>
               
               {/* MemeBucket */}
               <div className="transition-transform hover:scale-[1.02]">
@@ -61,15 +91,18 @@ export default function PortfolioPage() {
                       </p>
                     </CardContent>
                   </div>
-                  <CardFooter className="flex gap-2">
-                    <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://github.com/RustedAperture/memeBucket" target="_blank" rel="noopener noreferrer" />}>
-                      <FaGithub />
-                      GitHub
-                    </Button>
-                    <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://memebucket.wfox.app" target="_blank" rel="noopener noreferrer" />}>
-                      <FaGlobe />
-                      Website
-                    </Button>
+                  <CardFooter className="flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://github.com/RustedAperture/memeBucket" target="_blank" rel="noopener noreferrer" />}>
+                        <FaGithub />
+                        GitHub
+                      </Button>
+                      <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://memebucket.wfox.app" target="_blank" rel="noopener noreferrer" />}>
+                        <FaGlobe />
+                        Website
+                      </Button>
+                    </div>
+                    <Badge variant="outline">GPL-3.0</Badge>
                   </CardFooter>
                 </Card>
               </div>
@@ -90,15 +123,18 @@ export default function PortfolioPage() {
                       </p>
                     </CardContent>
                   </div>
-                  <CardFooter className="flex gap-2">
-                    <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://github.com/RustedAperture/petbot" target="_blank" rel="noopener noreferrer" />}>
-                      <FaGithub />
-                      GitHub
-                    </Button>
-                    <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://petbot.wfox.app" target="_blank" rel="noopener noreferrer" />}>
-                      <FaGlobe />
-                      Website
-                    </Button>
+                  <CardFooter className="flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://github.com/RustedAperture/petbot" target="_blank" rel="noopener noreferrer" />}>
+                        <FaGithub />
+                        GitHub
+                      </Button>
+                      <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer" render={<a href="https://petbot.wfox.app" target="_blank" rel="noopener noreferrer" />}>
+                        <FaGlobe />
+                        Website
+                      </Button>
+                    </div>
+                    <Badge variant="outline">GPL-3.0</Badge>
                   </CardFooter>
                 </Card>
               </div>
@@ -169,6 +205,9 @@ export default function PortfolioPage() {
                       A custom Lovelace UI card for Home Assistant featuring dynamic entity rendering, values, and a gradient severity progress bar.
                     </p>
                   </CardContent>
+                  <CardFooter className="mt-auto">
+                    <Badge variant="outline">GPL-3.0</Badge>
+                  </CardFooter>
                 </Card>
               </a>
 
@@ -228,6 +267,9 @@ export default function PortfolioPage() {
                       A robust, full-stack recipe management web application architected with Payload CMS to handle rich content management and data relationships.
                     </p>
                   </CardContent>
+                  <CardFooter className="mt-auto">
+                    <Badge variant="outline">MIT</Badge>
+                  </CardFooter>
                 </Card>
               </a>
 
