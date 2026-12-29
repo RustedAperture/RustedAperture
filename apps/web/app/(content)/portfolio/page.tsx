@@ -23,7 +23,7 @@ export default function PortfolioPage() {
             A comprehensive collection of my active projects, technical demos, and past work.
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-8 max-sm:[&_[data-slot=card]]:[--card-spacing:--spacing(4)] max-sm:[&_[data-slot=card-header]>div]:flex-wrap max-sm:[&_[data-slot=card-header]>div]:gap-y-1">
+        <CardContent className="@container/portfolio flex flex-col gap-8 max-sm:[&_[data-slot=card]]:[--card-spacing:--spacing(4)] [&_[data-slot=card-header]>div]:flex-wrap [&_[data-slot=card-header]>div]:gap-y-1 [&_[data-slot=card-title]]:wrap-anywhere">
           {/* Navigation */}
           <div className="flex flex-wrap gap-2 mt-2">
             <Button variant="secondary" size="sm" render={<Link href="#active" />}>
@@ -43,7 +43,7 @@ export default function PortfolioPage() {
           {/* Active Projects */}
           <div id="active" className="flex flex-col gap-4 scroll-mt-24">
             <h3 className="text-lg font-semibold tracking-tight border-b pb-2">Active Projects</h3>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:@min-[28rem]/portfolio:grid-cols-2">
 
               <div className="transition-transform hover:scale-[1.02]">
                 <Card className="h-full flex flex-col justify-between border border-border/50 hover:border-primary/50 transition-colors bg-card hover:bg-accent/10">
@@ -147,7 +147,7 @@ export default function PortfolioPage() {
           {/* Open Source Contributions */}
           <div id="open-source" className="flex flex-col gap-4 scroll-mt-24">
             <h3 className="text-lg font-semibold tracking-tight border-b pb-2">Open Source Contributions</h3>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:@min-[28rem]/portfolio:grid-cols-2">
               
               {/* QMK Firmware */}
               <a href="https://github.com/qmk/qmk_firmware" target="_blank" rel="noopener noreferrer" className="block transition-transform hover:scale-[1.02]">
@@ -189,7 +189,7 @@ export default function PortfolioPage() {
           {/* Tech Demos */}
           <div id="tech-demos" className="flex flex-col gap-4 scroll-mt-24">
             <h3 className="text-lg font-semibold tracking-tight border-b pb-2">Tech Demos</h3>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:@min-[28rem]/portfolio:grid-cols-2">
               
               {/* Home Assistant Cards */}
               <a href="https://github.com/RustedAperture/homeassistant_cards" target="_blank" rel="noopener noreferrer" className="block transition-transform hover:scale-[1.02]">
@@ -251,7 +251,7 @@ export default function PortfolioPage() {
           {/* Retired Projects */}
           <div id="retired" className="flex flex-col gap-4 scroll-mt-24">
             <h3 className="text-lg font-semibold tracking-tight border-b pb-2">Retired Projects</h3>
-            <div className="grid gap-4 md:grid-cols-2 opacity-80 hover:opacity-100 transition-opacity">
+            <div className="grid gap-4 opacity-80 hover:opacity-100 transition-opacity md:@min-[28rem]/portfolio:grid-cols-2">
               
               {/* Recipe Book */}
               <a href="https://github.com/RustedAperture/recipe-book" target="_blank" rel="noopener noreferrer" className="block transition-transform hover:scale-[1.02]">
