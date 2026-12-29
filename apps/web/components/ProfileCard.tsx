@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar"
 import { Button } from "@workspace/ui/components/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card"
+import { cn } from "@workspace/ui/lib/utils"
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6"
 import { SiBluesky } from "react-icons/si"
 import { useTheme } from "next-themes"
@@ -78,12 +79,12 @@ export function ProfileCard({ isHome = false }: ProfileCardProps) {
   return (
     <div
       className={`flex w-full flex-col gap-4 print:hidden ${
-        isHome ? "max-w-sm" : "max-w-sm md:w-80 shrink-0"
+        isHome ? "max-w-sm" : "shrink-0 md:w-80"
       }`}
     >
-      <Card>
-        <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-4">
-          <Avatar className="h-16 w-16">
+      <Card className={cn(!isHome && "max-md:[--card-spacing:--spacing(4)]")}>
+        <CardHeader className={cn("flex flex-row items-center gap-4 space-y-0 pb-4", !isHome && "max-md:gap-3 max-md:pb-0")}>
+          <Avatar className={cn("size-16", !isHome && "max-md:size-12")}>
             <AvatarImage
               src="https://github.com/rustedaperture.png"
               alt="Cameron Varley"
@@ -96,7 +97,7 @@ export function ProfileCard({ isHome = false }: ProfileCardProps) {
             <CardDescription>Fullstack Engineer</CardDescription>
           </div>
         </CardHeader>
-        <CardContent className="flex flex-col gap-2">
+        <CardContent className={cn("flex flex-col gap-2", !isHome && "max-md:grid max-md:grid-cols-3")}>
           <Button
             variant={pathname === "/" ? "default" : "secondary"}
             className="w-full"

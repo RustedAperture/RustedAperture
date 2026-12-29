@@ -6,8 +6,8 @@ export default function ContentLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-screen flex-col md:flex-row items-start justify-center gap-8 bg-muted p-4 md:p-8 print-layout">
-      <div className="print-hidden">
+    <div className="flex min-h-screen flex-col items-start justify-center gap-4 bg-muted p-4 md:flex-row md:gap-8 md:p-8 print-layout">
+      <div className="print-hidden w-full md:w-auto">
         <ProfileCard isHome={false} />
       </div>
       {children}
